@@ -12,7 +12,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Architects+Daughter&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <script>
+    /* Release date for the flipbook: World Robotics Day, 7 Feb 2027, midnight AEST. */
+    window.MLRE_RELEASE = "2027-02-07T00:00:00+10:00";
+    window.MLRE_RELEASED = Date.now() >= Date.parse(window.MLRE_RELEASE) || /[?&]preview=book\b/.test(location.search);
+    document.documentElement.classList.add(window.MLRE_RELEASED ? "is-released" : "is-prerelease");
+  </script>
 </head>
 <body>
 
@@ -23,7 +29,7 @@
     <span>MLRE</span>
   </a>
   <nav class="nav__links" aria-label="Sections">
-    <a href="#read">Read</a>
+    <a href="#read"><span data-pre>Release</span><span data-post>Read</span></a>
     <a href="#about">The Book</a>
     <a href="#world">Blackwire</a>
     <a href="#personnel">Personnel</a>
@@ -31,7 +37,7 @@
     <a href="#gallery">Gallery</a>
     <a href="#author">Author</a>
   </nav>
-  <a class="btn btn--small" href="#read">Open the book</a>
+  <a class="btn btn--small" href="#read"><span data-pre>Release date</span><span data-post>Open the book</span></a>
 </header>
 
 <main id="top">
@@ -47,7 +53,7 @@
     <p class="hero__by">a novel by <strong>M.S. Picton</strong></p>
     <p class="hero__lede">In the state of Blackwire, robots are not humanity’s friends but tools for convenience. One clumsy engineer is about to build the first robot made to be a friend to everyone, whether the world wants one or not.</p>
     <div class="hero__ctas">
-      <a class="btn" href="#read">Read the flipbook</a>
+      <a class="btn" href="#read"><span data-pre>Release countdown</span><span data-post>Read the flipbook</span></a>
       <a class="btn btn--ghost" href="#about">What’s it about?</a>
     </div>
     <dl class="titleblock">
@@ -70,11 +76,38 @@
 <section id="read" class="sheet sheet--dark">
   <header class="sheet__head">
     <p class="sheet__no">SHEET 01 / 06</p>
-    <h2>Read the book</h2>
-    <p class="sheet__sub">Drag a page corner, click the edges, or use your arrow keys to turn pages.</p>
+    <h2><span data-pre>Release countdown</span><span data-post>Read the book</span></h2>
+    <p class="sheet__sub" data-post>Drag a page corner, click the edges, or use your arrow keys to turn pages.</p>
   </header>
 
-  <div class="reader">
+  <div class="launch" data-pre>
+    <div class="launch__copy">
+      <p class="launch__label">LAUNCH SEQUENCE · VOL. 1</p>
+      <p class="launch__msg"><em>My Little Robot Employee</em> will be released on <strong>World Robotics Day</strong>.</p>
+      <p class="launch__date">Sunday 7 February 2027 · 12:00 am AEST</p>
+      <p class="launch__local" id="launchLocal"></p>
+      <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Time until release">
+        <div class="countdown__cell"><span class="countdown__num" data-unit="d">--</span><span class="countdown__unit">Days</span></div>
+        <div class="countdown__sep" aria-hidden="true">:</div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="h">--</span><span class="countdown__unit">Hours</span></div>
+        <div class="countdown__sep" aria-hidden="true">:</div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="m">--</span><span class="countdown__unit">Minutes</span></div>
+        <div class="countdown__sep" aria-hidden="true">:</div>
+        <div class="countdown__cell"><span class="countdown__num" data-unit="s">--</span><span class="countdown__unit">Seconds</span></div>
+      </div>
+      <p class="launch__note">Until then, meet the cast and the world below. The full book opens here, page by page, the moment the countdown hits zero.</p>
+      <div class="launch__ctas">
+        <a class="btn" id="launchIcs" href="#" download="my-little-robot-employee-release.ics">Add to calendar</a>
+        <a class="btn btn--ghost" href="#about">What’s it about?</a>
+      </div>
+    </div>
+    <div class="launch__art">
+      <img src="assets/img/front-cover.jpg" alt="Front cover of My Little Robot Employee, Volume 1." width="900" height="1436" loading="lazy">
+      <span class="launch__stamp">Coming<br>7.2.27</span>
+    </div>
+  </div>
+
+  <div class="reader" data-post>
     <div class="reader__toolbar" role="toolbar" aria-label="Flipbook controls">
       <button class="tool" id="fbFirst" title="Front cover" aria-label="Go to front cover">⇤</button>
       <button class="tool" id="fbPrev" title="Previous page" aria-label="Previous page">←</button>
@@ -132,7 +165,7 @@
       <p>His robots work… mostly. They also cut pizza with a machete, fire parcels straight through front doors and force cupcakes on anyone in reach. Every week, Chloe Summers arrives with another disaster report, and every week Stanley promises to be more practical.</p>
       <p>What nobody at Bolt Robotics knows is where all his time is really going. Under a canvas sheet in his workshop sits an unfinished robolt with a blank screen for a face: a <em>Bolt Buddy</em>, built not for work but for friendship. Stanley believes it could make him his first real friend, earn his father’s respect and maybe even help humans and robots trust each other again.</p>
       <p>But it’s been eight years since the war between robots and humans ended, and the people of Blackwire haven’t forgotten. How far will Stanley go to build the perfect robot buddy?</p>
-      <a class="btn" href="#read">Start reading</a>
+      <a class="btn" href="#read"><span data-pre>See the release date</span><span data-post>Start reading</span></a>
     </div>
 
     <aside class="toc" aria-labelledby="tocTitle">
@@ -146,7 +179,7 @@
         <li><button data-pdf-page="59"><span class="toc__ch">—</span> Epilogue <span class="toc__pg">p.59</span></button></li>
         <li><button data-pdf-page="62"><span class="toc__ch">—</span> Art Gallery &amp; Acknowledgements <span class="toc__pg">p.62</span></button></li>
       </ol>
-      <p class="toc__note">Click a chapter to open it in the flipbook.</p>
+      <p class="toc__note"><span data-pre>Chapters unlock on release day.</span><span data-post>Click a chapter to open it in the flipbook.</span></p>
     </aside>
   </div>
 </section>
@@ -396,7 +429,7 @@
 
 <script src="assets/vendor/pdf.min.js"></script>
 <script src="assets/vendor/page-flip.browser.js"></script>
-<script src="assets/js/flipbook.js?v=4"></script>
-<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/flipbook.js?v=5"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>

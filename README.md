@@ -24,6 +24,16 @@ assets/vendor/             PDF.js 3.11 and StPageFlip 2.0.7 (bundled, no CDN nee
 2. If chapter pages moved, edit the `BOOK.chapters` list at the top of `assets/js/flipbook.js`, and the matching `data-pdf-page` numbers in the Contents list in `index.html`.
 3. `skipPdfPages: [1]` hides PDF page 1 because it's the front cover. Remove it if a new PDF doesn't start with the cover.
 
+## Release countdown
+
+Until the release date, the reader section shows a countdown instead of the flipbook, and the PDF isn't loaded. At the release time, the page reloads itself and the flipbook appears.
+
+- Change the date: edit `window.MLRE_RELEASE` near the top of `index.html` (currently `2027-02-07T00:00:00+10:00`, World Robotics Day, midnight AEST).
+- Preview the flipbook early: add `?preview=book` to the URL.
+- Elements marked `data-pre` show only before release, and `data-post` only after.
+
+The PDF is still a public file in this repo (`book/mlre.pdf`), so anyone who goes looking can download it before release day.
+
 ## Run it locally
 
 The flipbook loads the PDF over HTTP, so opening `index.html` directly from disk won't work. From this folder:

@@ -34,6 +34,8 @@
 
   const $ = (id) => document.getElementById(id);
   const host = $("flipbook");
+  // Before release day the reader stays hidden and the PDF isn't loaded.
+  if (window.MLRE_RELEASED === false) return;
   if (!host || !window.pdfjsLib || !window.St) return;
 
   pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/vendor/pdf.worker.min.js";

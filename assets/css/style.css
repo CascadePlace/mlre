@@ -176,7 +176,6 @@ h3 { font: 600 1.05rem/1.3 var(--mono); text-transform: uppercase; letter-spacin
 .page { background: #fdfdfb; overflow: hidden; }
 .page__inner { position: absolute; inset: 0; display: grid; place-items: center; }
 .page canvas { width: 100%; height: auto; display: block; }
-.page__num { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: .6rem var(--mono); color: #8a96a8; letter-spacing: .15em; pointer-events: none; }
 .page__spinner { width: 28px; height: 28px; border: 2px solid #c9d4e6; border-top-color: var(--bp-600); border-radius: 50%; animation: spin 1s linear infinite; }
 .page--cover { background: var(--bp-600); }
 .page--cover .page__inner {

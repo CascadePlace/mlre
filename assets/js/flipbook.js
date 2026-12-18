@@ -71,7 +71,7 @@
 
     for (let p = 1; p <= numPages; p++) {
       if (BOOK.skipPdfPages.includes(p)) continue;
-      const el = makePage({ html: '<div class="page__spinner" aria-hidden="true"></div><span class="page__num">' + p + "</span>" });
+      const el = makePage({ html: '<div class="page__spinner" aria-hidden="true"></div>' });
       pdfPageToIndex.set(p, pages.length);
       pages.push({ el, pdfPage: p, rendered: 0, rendering: false });
     }

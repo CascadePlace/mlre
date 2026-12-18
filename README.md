@@ -22,7 +22,18 @@ assets/vendor/             PDF.js 3.11 and StPageFlip 2.0.7 (bundled, no CDN nee
 
 1. Replace `book/mlre.pdf`, `book/front-cover.png` and/or `book/back-cover.png` (keep the same names).
 2. If chapter pages moved, edit the `BOOK.chapters` list at the top of `assets/js/flipbook.js`, and the matching `data-pdf-page` numbers in the Contents list in `index.html`.
-3. `skipPdfPages: [1, 62]` hides the PDF's own front and back cover pages, because the flipbook uses the cover images instead. Adjust it if a new PDF has a different number of pages.
+3. `skipPdfPages: [1, 68]` hides the PDF's own front and back cover pages, because the flipbook uses the cover images instead. Adjust it if a new PDF has a different number of pages.
+
+## Book PDF layout repair (Dec 2026)
+
+The exported *ABSOLUTE MASTER - MLRE1* PDF had drawings running off the bottom of the gallery pages and headings stranded at the bottom of pages. `book/mlre.pdf` is a repaired copy, made with `tools/repair_pdf.py`:
+
+- Chapters 1–5 and the Epilogue each open on their own title page, with the heading centred.
+- Each Art Gallery drawing is shown whole, on its own page.
+- The Acknowledgements are on one page.
+- Body text is a consistent #222.
+
+The story text is the original typesetting, moved as whole lines, and no word was changed. The unrepaired file is kept on the `backup/pdf-original-2026-12-18` branch. To repair a new export the same way, run `python3 tools/repair_pdf.py in.pdf out.pdf` (needs `pip install pikepdf`). The page measurements in the script are specific to that export.
 
 ## Release countdown
 

@@ -22,7 +22,7 @@ assets/vendor/             PDF.js 3.11 and StPageFlip 2.0.7 (bundled, no CDN nee
 
 1. Replace `book/mlre.pdf`, `book/front-cover.png` and/or `book/back-cover.png` (keep the same names).
 2. If chapter pages moved, edit the `BOOK.chapters` list at the top of `assets/js/flipbook.js`, and the matching `data-pdf-page` numbers in the Contents list in `index.html`.
-3. `skipPdfPages: [1]` hides PDF page 1 because it's the front cover. Remove it if a new PDF doesn't start with the cover.
+3. `skipPdfPages: [1, 62]` hides the PDF's own front and back cover pages, because the flipbook uses the cover images instead. Adjust it if a new PDF has a different number of pages.
 
 ## Release countdown
 

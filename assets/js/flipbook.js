@@ -18,17 +18,19 @@
     // PDF pages are centred on that page with a little extra paper.
     pageWidth: 1410,
     pageHeight: 2250,
-    // PDF page 1 is already the front cover, so skip it inside the book.
-    skipPdfPages: [1],
+    // PDF pages 1 and 62 are the PDF's own covers; the flipbook uses the
+    // cover images above instead, so skip them inside the book.
+    skipPdfPages: [1, 62],
     // Chapters by PDF page number.
     chapters: [
       { title: "Ch. 1 — Disaster Report", pdfPage: 2 },
-      { title: "Ch. 2 — Generation Gamma", pdfPage: 14 },
-      { title: "Ch. 3 — Workplace Escalations", pdfPage: 25 },
-      { title: "Ch. 4 — Liability", pdfPage: 37 },
-      { title: "Ch. 5 — ISO 10218", pdfPage: 48 },
-      { title: "Epilogue", pdfPage: 59 },
-      { title: "Art Gallery & Acknowledgements", pdfPage: 62 },
+      { title: "Ch. 2 — Generation Gamma", pdfPage: 13 },
+      { title: "Ch. 3 — Workplace Escalations", pdfPage: 22 },
+      { title: "Ch. 4 — Liability", pdfPage: 33 },
+      { title: "Ch. 5 — ISO 10218", pdfPage: 45 },
+      { title: "Epilogue", pdfPage: 55 },
+      { title: "Art Gallery", pdfPage: 57 },
+      { title: "Acknowledgements", pdfPage: 60 },
     ],
   };
 
